@@ -1,0 +1,9 @@
+dist
+dist-types
+coverage
+.vscode
+# Generated Flightctl API models
+plugins/flightctl-aap-portal-plugin-common/src/models/
+plugins/flightctl-aap-portal-plugin-common/src/alpha/models/
+# Vendored SDK sources
+vendor/

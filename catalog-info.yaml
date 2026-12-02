@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: flightctl-aap-portal-plugin
+  description: AAP Portal plugin providing fleet and device management capabilities.
+  annotations:
+    github.com/project-slug: flightctl/flightctl-aap-portal-plugin
+spec:
+  type: backstage-plugin
+  owner: camadorg@redhat.com
+  lifecycle: experimental

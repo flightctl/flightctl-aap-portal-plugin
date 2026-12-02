@@ -1,0 +1,35 @@
+.organizationSelector {
+  width: 100%;
+  max-width: 40rem;
+  margin: var(--bui-space-8) auto;
+}
+
+.organizationSelectorContent {
+  max-height: 50vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.organizationOption {
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--bui-space-3) var(--bui-space-4);
+  border: 1px solid var(--bui-border-1);
+  border-radius: var(--bui-radius-2);
+  background: var(--bui-bg-neutral-1);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.organizationOption:hover {
+  background: var(--bui-bg-neutral-2);
+}
+
+.organizationOption[data-selected] {
+  border-color: var(--bui-bg-solid);
+  background: color-mix(
+    in srgb,
+    var(--bui-bg-solid) 5%,
+    var(--bui-bg-neutral-1)
+  );
+}

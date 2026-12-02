@@ -1,0 +1,8 @@
+# Config for the plugin dev server (`yarn start` in plugins/flightctl-aap-portal-plugin).
+# Backend and `flightctlAapPortalPlugin.*` config live with the host.
+app:
+  title: Flightctl AAP Portal plugin dev
+  baseUrl: http://localhost:3000
+  extensions:
+    # The AAP sign-in module and the built-in page collide on a singleton input.
+    - sign-in-page:app: false

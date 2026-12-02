@@ -1,0 +1,41 @@
+.fleetOsUpdateDialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bui-space-4);
+  padding: var(--bui-space-4) var(--bui-space-6) var(--bui-space-3);
+}
+
+.fleetOsUpdateDialogHeader :global([slot='title']) {
+  font-size: var(--bui-font-size-5);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.fleetOsUpdateDialogSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bui-space-4);
+  padding: var(--bui-space-4) var(--bui-space-5);
+  border-radius: var(--bui-radius-2);
+  background-color: color-mix(
+    in srgb,
+    var(--bui-announcement-bg-subdued) 65%,
+    white
+  );
+  border: 1px solid
+    color-mix(in srgb, var(--bui-announcement-border) 45%, white);
+}
+
+/* Not in the UX design - fix the background color for the Maintenance windows in dark mode */
+:global([data-theme-mode='dark']) .fleetOsUpdateDialogSection {
+  background-color: color-mix(
+    in srgb,
+    var(--bui-announcement-bg-subdued) 35%,
+    var(--bui-bg-neutral-1)
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--bui-announcement-border) 30%,
+    var(--bui-bg-neutral-1)
+  );
+}

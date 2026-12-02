@@ -1,0 +1,78 @@
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 9px 3px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--bui-fg-positive);
+  background-color: color-mix(in srgb, var(--bui-fg-positive) 10%, transparent);
+  color: var(--bui-fg-positive);
+  font-size: var(--bui-font-size-xs);
+  font-weight: var(--bui-font-weight-bold);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.statusBadgeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--bui-fg-positive);
+  flex-shrink: 0;
+}
+
+.viewOnlyBadge,
+.updateAvailableBadge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: 999px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.viewOnlyBadge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #6a6e73;
+  background-color: #e7e7e7;
+  color: #151515;
+  font-size: var(--bui-font-size-2);
+  font-weight: var(--bui-font-weight-bold);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.updateAvailableBadge {
+  padding: 3px 9px 3px 7px;
+  gap: 5px;
+  font-size: var(--bui-font-size-xs);
+  font-weight: var(--bui-font-weight-bold);
+  border: 1px solid #f0ab00;
+  background-color: rgba(240, 171, 0, 0.08);
+  color: #8a6a00;
+}
+
+.updateAvailableIcon {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  color: #c58c00;
+}
+
+/* Not in the UX design - fix the color for the "Update available" badge in dark mode */
+:global([data-theme-mode='dark']) .updateAvailableBadge {
+  border-color: rgba(240, 171, 0, 0.55);
+  background-color: rgba(240, 171, 0, 0.12);
+  color: #ffcc4d;
+}
+
+:global([data-theme-mode='dark']) .updateAvailableIcon {
+  color: #ffcc4d;
+}

@@ -1,0 +1,46 @@
+{
+  "name": "@internal/backstage-plugin-flightctl-aap-portal-plugin-backend",
+  "version": "0.1.0-alpha.0",
+  "private": false,
+  "license": "Apache-2.0",
+  "description": "Authenticated Flight Control API routes for the Ansible Automation Portal.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "publishConfig": {
+    "access": "public",
+    "main": "dist/index.cjs.js",
+    "types": "dist/index.d.ts"
+  },
+  "configSchema": "config.d.ts",
+  "backstage": {
+    "role": "backend-plugin",
+    "pluginId": "flightctl-aap-portal-plugin"
+  },
+  "scripts": {
+    "build": "backstage-cli package build",
+    "lint": "backstage-cli package lint",
+    "test": "backstage-cli package test",
+    "clean": "backstage-cli package clean",
+    "export-dynamic": "yarn run -T rhdh-cli plugin export --embed-package @ansible/portal-plugin-node --embed-package @ansible/portal-extension-common --embed-package @internal/backstage-plugin-flightctl-aap-portal-plugin-common"
+  },
+  "dependencies": {
+    "@ansible/portal-extension-common": "0.1.0-alpha.1",
+    "@ansible/portal-plugin-node": "0.1.0-alpha.1",
+    "@backstage/backend-plugin-api": "1.10.0",
+    "@backstage/config": "1.3.8",
+    "@backstage/errors": "1.3.1",
+    "@backstage/plugin-permission-common": "0.9.10",
+    "@internal/backstage-plugin-flightctl-aap-portal-plugin-common": "workspace:^",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@backstage/cli": "0.36.5",
+    "@types/express": "^5.0.3",
+    "@types/supertest": "^6.0.0",
+    "supertest": "^7.1.1"
+  },
+  "files": [
+    "config.d.ts",
+    "dist"
+  ]
+}
