@@ -65,18 +65,20 @@ const organizationCache = new Map<string, Promise<OrganizationCandidate[]>>();
 
 type FleetListQuery = {
   fieldSelector?: string;
-  limit?: string;
+  limit: number;
   continueToken?: string;
 };
 
 type FleetEventQuery = {
   fieldSelector?: string;
-  limit?: string;
+  limit: number;
   continueToken?: string;
 };
 
 const MAX_CACHED_ORGANIZATIONS = 1000;
 const MAX_FLEET_NAMES_PER_SELECTOR = 100;
+const MAX_FLEET_LIMIT = 100;
+const MAX_EVENT_LIMIT = 500;
 const MAX_FLEET_NAME_LENGTH = 253;
 const MAX_EVENT_FIELD_SELECTOR_LENGTH = 2048;
 const FLEET_NAME_PATTERN =
@@ -94,9 +96,7 @@ async function fetchFleets(
   if (query.fieldSelector) {
     url.searchParams.set('fieldSelector', query.fieldSelector);
   }
-  if (query.limit) {
-    url.searchParams.set('limit', query.limit);
-  }
+  url.searchParams.set('limit', String(query.limit));
   if (query.continueToken) {
     url.searchParams.set('continue', query.continueToken);
   }
@@ -129,9 +129,7 @@ async function fetchFleetEvents(
   if (query.fieldSelector) {
     url.searchParams.set('fieldSelector', query.fieldSelector);
   }
-  if (query.limit) {
-    url.searchParams.set('limit', query.limit);
-  }
+  url.searchParams.set('limit', String(query.limit));
   if (query.continueToken) {
     url.searchParams.set('continue', query.continueToken);
   }
@@ -199,6 +197,19 @@ function isValidString(
 
 function readOptionalQueryString(value: unknown): string | undefined {
   return typeof value === 'string' ? value : undefined;
+}
+
+function readBoundedQueryLimit(
+  value: unknown,
+  maximum: number,
+): number | undefined {
+  if (value === undefined) return maximum;
+  if (typeof value !== 'string' || !/^\d+$/.test(value)) return undefined;
+
+  const limit = Number(value);
+  return Number.isSafeInteger(limit) && limit > 0
+    ? Math.min(limit, maximum)
+    : undefined;
 }
 
 /**
@@ -420,9 +431,15 @@ export function createFlightctlRouter(
   });
 
   router.get('/fleets', async (req, res) => {
+    const limit = readBoundedQueryLimit(req.query.limit, MAX_FLEET_LIMIT);
+    if (limit === undefined) {
+      res.status(400).json({ error: 'Provide a positive integer limit.' });
+      return;
+    }
+
     const query: FleetListQuery = {
       fieldSelector: readOptionalQueryString(req.query.fieldSelector),
-      limit: readOptionalQueryString(req.query.limit),
+      limit,
       continueToken: readOptionalQueryString(req.query.continue),
     };
     await proxyFlightctlRequest(req, res, options, requestOptions =>
@@ -457,9 +474,15 @@ export function createFlightctlRouter(
       return;
     }
 
+    const limit = readBoundedQueryLimit(req.query.limit, MAX_EVENT_LIMIT);
+    if (limit === undefined) {
+      res.status(400).json({ error: 'Provide a positive integer limit.' });
+      return;
+    }
+
     const query: FleetEventQuery = {
       fieldSelector,
-      limit: readOptionalQueryString(req.query.limit),
+      limit,
       continueToken: readOptionalQueryString(req.query.continue),
     };
     await proxyFlightctlRequest(req, res, options, requestOptions =>
