@@ -36,9 +36,8 @@ async function handleFleetUpdate(
     );
   }
   const skipTlsVerify =
-    config.getOptionalBoolean(
-      'flightctlAapPortalPlugin.api.skipTlsVerify',
-    ) ?? false;
+    config.getOptionalBoolean('flightctlAapPortalPlugin.api.skipTlsVerify') ??
+    false;
 
   // Verify that the selected flightctl organization is valid for the Portal context.
   const organizations = await fetchFlightctlOrganizations({

@@ -7,9 +7,7 @@ import type {
   CatalogItem,
   CatalogItemVersion,
 } from '@internal/backstage-plugin-flightctl-aap-portal-plugin-common/alpha';
-import {
-  fleetUpdateOperation,
-} from '@internal/backstage-plugin-flightctl-aap-portal-plugin-common/operations';
+import { fleetUpdateOperation } from '@internal/backstage-plugin-flightctl-aap-portal-plugin-common/operations';
 import { useSelectedOrganizationId } from '../components/common/OrganizationsGate';
 
 type FleetUpdateRequest = {

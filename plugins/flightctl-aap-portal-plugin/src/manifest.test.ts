@@ -9,9 +9,9 @@ describe('flightctlAapPortalManifest', () => {
     expect(flightctlAapPortalManifest.id).toBe('flightctl-aap-portal-plugin');
     expect(flightctlAapPortalManifest.capabilities.length).toBeGreaterThan(0);
     for (const capability of flightctlAapPortalManifest.capabilities) {
-      expect(capability.id.startsWith(`${flightctlAapPortalManifest.id}.`)).toBe(
-        true,
-      );
+      expect(
+        capability.id.startsWith(`${flightctlAapPortalManifest.id}.`),
+      ).toBe(true);
       expect(capability.ownerPlugin).toBe(flightctlAapPortalManifest.id);
     }
   });
