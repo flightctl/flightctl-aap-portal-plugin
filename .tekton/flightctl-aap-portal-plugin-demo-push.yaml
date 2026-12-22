@@ -25,6 +25,10 @@ spec:
     value: quay.io/redhat-user-workloads/edge-manager-tenant/flightctl/flightctl-aap-portal-plugin-demo:{{revision}}
   - name: dockerfile
     value: Containerfile
+  - name: hermetic
+    value: "true"
+  - name: prefetch-input
+    value: '{"type":"yarn","path":"."}'
   pipelineSpec:
     description: |
       This pipeline is ideal for building container images from a Containerfile while maintaining trust after pipeline customization.
