@@ -115,10 +115,14 @@ spec:
       value: spdx
     - name: BUILDAH_FORMAT
       value: $(params.buildah-format)
-    # include one annotation matching the contents of the container image's index.json (RHDHBUGS-2530)
+    # Optional extra OCI manifest annotations (array of "key=value" strings), empty by default.
+    # The io.backstage.dynamic-packages annotation is NOT injected here: this build packages
+    # the plugin via `rhdh-cli plugin package --export-to` and rebuilds the image FROM scratch,
+    # so the image ships /index.json at its root, which install-dynamic-plugins reads as the
+    # documented fallback when the manifest annotation is absent.
     - name: ANNOTATIONS
       value:
-      - $(params.dynamic-packages-annotation)
+      - $(params.annotations[*])
     # explicitly set to false to improve performance (ISV-6444)
     - name: CONTEXTUALIZE_SBOM
       value: false
