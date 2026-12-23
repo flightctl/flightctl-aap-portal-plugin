@@ -61,6 +61,11 @@ The image's `name` label defaults to `flightctl/flightctl-aap-portal-plugin`.
 Set the `IMAGE_NAME` build argument to the destination's `namespace/repository`
 when building for a different delivery repository.
 
+To reproduce the demo image metadata locally, pass its `IMAGE_COMPONENT`,
+`CPE`, `IMAGE_RELEASE`, and `PLUGIN_VERSION` build arguments. The demo uses the
+source commit for `IMAGE_RELEASE`. When supplied, `PLUGIN_VERSION` must match
+both exported packages.
+
 ## Required secrets
 
 - `QUAY_FLIGHTCTL_INFRA_ROBOT_USERNAME`

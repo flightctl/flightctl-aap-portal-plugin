@@ -30,6 +30,14 @@ spec:
       value: 'true'
     - name: prefetch-input
       value: '{"type":"yarn","path":"."}'
+    - name: build-source-image
+      value: 'true'
+    - name: build-args
+      value:
+        - IMAGE_COMPONENT=flightctl-aap-portal-plugin-demo
+        - CPE=cpe:/a:redhat:edge_manager:1.4::el9
+        - IMAGE_RELEASE={{revision}}
+        - PLUGIN_VERSION=0.1.0-alpha.0
   pipelineSpec:
     description: |
       This pipeline is ideal for building container images from a Containerfile while maintaining trust after pipeline customization.

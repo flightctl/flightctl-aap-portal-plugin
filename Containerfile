@@ -6,6 +6,7 @@ COPY --chown=1001:0 .yarn/ .yarn/
 COPY --chown=1001:0 plugins/ plugins/
 COPY --chown=1001:0 scripts/check-oci-export.cjs scripts/
 
+ARG PLUGIN_VERSION=""
 RUN --network=none set -eu; \
     . /prefetch/prefetch.env; \
     export YARN_ENABLE_NETWORK=0 npm_config_offline=true; \
@@ -18,9 +19,23 @@ RUN --network=none set -eu; \
     mkdir -p /tmp/flightctl-yarn; \
     cp -R "$YARN_GLOBAL_FOLDER"/. /tmp/flightctl-yarn/; \
     YARN_GLOBAL_FOLDER=/tmp/flightctl-yarn yarn rhdh-cli plugin package --export-to /tmp/flightctl-oci; \
-    node scripts/check-oci-export.cjs /tmp/flightctl-oci
+    node scripts/check-oci-export.cjs /tmp/flightctl-oci "${PLUGIN_VERSION:-}"
 
 FROM scratch
 ARG IMAGE_NAME=flightctl/flightctl-aap-portal-plugin
-LABEL name="${IMAGE_NAME}"
+ARG IMAGE_COMPONENT=flightctl-aap-portal-plugin
+ARG IMAGE_DESCRIPTION="Edge management capabilities for the Ansible Automation Portal."
+ARG CPE=""
+ARG IMAGE_RELEASE=""
+ARG PLUGIN_VERSION=""
+LABEL name="${IMAGE_NAME}" \
+      com.redhat.component="${IMAGE_COMPONENT}" \
+      cpe="${CPE}" \
+      description="${IMAGE_DESCRIPTION}" \
+      distribution-scope="public" \
+      io.k8s.description="${IMAGE_DESCRIPTION}" \
+      release="${IMAGE_RELEASE}" \
+      url="https://github.com/flightctl/flightctl-aap-portal-plugin" \
+      vendor="Red Hat, Inc." \
+      version="${PLUGIN_VERSION}"
 COPY --from=builder /tmp/flightctl-oci/ /
