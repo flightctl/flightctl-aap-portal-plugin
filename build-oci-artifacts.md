@@ -110,3 +110,4 @@ artifact is only valid inside the AAP Portal runtime.
 
 `supported-versions` in the exported package metadata is taken from `backstage.json` (currently
 `1.54.9`); the target AAP Portal's RHDH version should match. Check `COMPATIBILITY.md` before deploying.
+
