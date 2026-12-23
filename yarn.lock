@@ -43,7 +43,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ansible/portal-extension-api@npm:0.1.0-alpha.1, @ansible/portal-extension-api@npm:^0.1.0-alpha.1":
+"@ansible/portal-extension-api@npm:0.1.0-alpha.2":
+  version: 0.1.0-alpha.2
+  resolution: "@ansible/portal-extension-api@npm:0.1.0-alpha.2"
+  dependencies:
+    "@ansible/portal-extension-common": "npm:^0.1.0-alpha.2"
+    "@backstage/frontend-plugin-api": "npm:0.18.0"
+  peerDependencies:
+    "@backstage/catalog-model": ^1.10.2
+    "@backstage/core-plugin-api": ^1.12.9
+    "@backstage/plugin-permission-common": ^0.9.10
+    "@backstage/plugin-permission-react": 0.5.4
+    "@backstage/plugin-scaffolder-react": ^2.0.3
+    react: ^18.3.1
+  checksum: 10c0/e25bedf56af5314917f28d5aee656864ef23865e3fd325149ab1b0972f30317edbc661e9f111c914704686417a118d0cd6376990b600052fb3affbca49aa1f21
+  languageName: node
+  linkType: hard
+
+"@ansible/portal-extension-api@npm:^0.1.0-alpha.1":
   version: 0.1.0-alpha.1
   resolution: "@ansible/portal-extension-api@npm:0.1.0-alpha.1"
   dependencies:
@@ -67,6 +84,16 @@ __metadata:
     "@backstage/catalog-model": ^1.10.2
     "@backstage/plugin-permission-common": ^0.9.10
   checksum: 10c0/0104145ac1de59eb7ac85c63d738fc381cee0fdab930b02685160ca084cecd8f203f94ca8989e71de135b3ce26bad1c3cd69eafd2f8f2d434cb775a2f76bec41
+  languageName: node
+  linkType: hard
+
+"@ansible/portal-extension-common@npm:^0.1.0-alpha.2":
+  version: 0.1.0-alpha.2
+  resolution: "@ansible/portal-extension-common@npm:0.1.0-alpha.2"
+  peerDependencies:
+    "@backstage/catalog-model": ^1.10.2
+    "@backstage/plugin-permission-common": ^0.9.10
+  checksum: 10c0/3f9ef94cd3dd8961ed1d41653fc0ab9671cc93c48e02733efef79c562bf0aa82875363e429918a5312ef793170edea35b94964e21086ecaaf61008f5ce188eaf
   languageName: node
   linkType: hard
 
@@ -3497,7 +3524,7 @@ __metadata:
   resolution: "@internal/backstage-plugin-flightctl-aap-portal-plugin@workspace:plugins/flightctl-aap-portal-plugin"
   dependencies:
     "@ansible/aap-app-auth": "npm:0.1.0-alpha.1"
-    "@ansible/portal-extension-api": "npm:0.1.0-alpha.1"
+    "@ansible/portal-extension-api": "npm:0.1.0-alpha.2"
     "@backstage/cli": "npm:0.36.5"
     "@backstage/config": "npm:^1.3.6"
     "@backstage/frontend-defaults": "npm:0.5.5"
