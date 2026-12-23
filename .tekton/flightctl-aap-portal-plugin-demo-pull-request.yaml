@@ -45,7 +45,26 @@ spec:
     name: oci-plugin-build-pipeline
   taskRunTemplate:
     serviceAccountName: build-pipeline-flightctl-aap-portal-plugin-demo
+  taskRunSpecs:
+    - pipelineTaskName: build-container
+      computeResources:
+        requests:
+          cpu: '8'
+          memory: 12Gi
+        limits:
+          cpu: '8'
+          memory: 12Gi
+  timeouts:
+    pipeline: 3h
   workspaces:
+    - name: workspace
+      volumeClaimTemplate:
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 1Gi
     - name: git-auth
       secret:
         secretName: '{{ git_auth_secret }}'
