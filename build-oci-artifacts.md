@@ -21,6 +21,51 @@ On every push to `main` and on every `v*` tag:
 The workflow does not publish to npm and does not run a runtime smoke test; validating the plugin in a
 target AAP Portal is manual.
 
+## Build a local OCI image offline
+
+The root `Containerfile` pins the public `registry.access.redhat.com/ubi9/nodejs-22`
+builder by digest. The builder supplies Node 22, npm, Python, make and GCC. The
+build uses the checked-in Yarn release and runs the same TypeScript build and
+RHDH CLI export as the workflow. The final scratch image has a single payload
+layer with `index.json` and both staged packages at its root.
+
+Use [Hermeto's Yarn prefetch](https://github.com/hermetoproject/hermeto/blob/main/docs/yarn.md)
+from a clean checkout with no local dependency cache or build outputs. The
+prefetch and base image pull run before the network-isolated build.
+
+```sh
+work=$(mktemp -d)
+builder=$(awk 'NR == 1 {print $2}' Containerfile)
+podman pull --platform linux/amd64 "$builder"
+hermeto fetch-deps --source . --output "$work/prefetch" yarn
+hermeto generate-env "$work/prefetch" --for-output-dir /prefetch \
+  --output "$work/prefetch/prefetch.env"
+podman build --format oci --platform linux/amd64 --pull=never --no-cache \
+  --network=none --volume "$work/prefetch:/prefetch:ro,Z" \
+  --tag localhost/flightctl-aap-portal-plugin:offline -f Containerfile .
+podman save --format oci-archive --output "$work/flightctl-aap-portal-plugin.oci.tar" \
+  localhost/flightctl-aap-portal-plugin:offline
+```
+
+The build checks both entries in `index.json` and their staged payloads. Use
+the explicit `!<plugin-id>` references below. The RHDH installer extracts the
+named directory from the first image layer. It uses the
+`io.backstage.dynamic-packages` annotation to discover paths when an OCI
+reference omits the suffix.
+
+The backend export creates local `file:` dependencies for its embedded
+packages. The CLI's second Yarn install uses a writable copy of the prefetched
+cache for those archives.
+
+The image's `name` label defaults to `flightctl/flightctl-aap-portal-plugin`.
+Set the `IMAGE_NAME` build argument to the destination's `namespace/repository`
+when building for a different delivery repository.
+
+To reproduce the demo image metadata locally, pass its `IMAGE_COMPONENT`,
+`CPE`, `IMAGE_RELEASE`, and `PLUGIN_VERSION` build arguments. The demo uses the
+source commit for `IMAGE_RELEASE`. When supplied, `PLUGIN_VERSION` must match
+both exported packages.
+
 ## Required secrets
 
 - `QUAY_FLIGHTCTL_INFRA_ROBOT_USERNAME`
