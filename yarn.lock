@@ -60,7 +60,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ansible/portal-extension-common@npm:0.1.0-alpha.1, @ansible/portal-extension-common@npm:^0.1.0-alpha.1":
+"@ansible/portal-extension-common@npm:0.1.0-alpha.2":
+  version: 0.1.0-alpha.2
+  resolution: "@ansible/portal-extension-common@npm:0.1.0-alpha.2"
+  peerDependencies:
+    "@backstage/catalog-model": ^1.10.2
+    "@backstage/plugin-permission-common": ^0.9.10
+  checksum: 10c0/3f9ef94cd3dd8961ed1d41653fc0ab9671cc93c48e02733efef79c562bf0aa82875363e429918a5312ef793170edea35b94964e21086ecaaf61008f5ce188eaf
+  languageName: node
+  linkType: hard
+
+"@ansible/portal-extension-common@npm:^0.1.0-alpha.1":
   version: 0.1.0-alpha.1
   resolution: "@ansible/portal-extension-common@npm:0.1.0-alpha.1"
   peerDependencies:
@@ -3466,7 +3476,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@internal/backstage-plugin-flightctl-aap-portal-plugin-backend@workspace:plugins/flightctl-aap-portal-plugin-backend"
   dependencies:
-    "@ansible/portal-extension-common": "npm:0.1.0-alpha.1"
+    "@ansible/portal-extension-common": "npm:0.1.0-alpha.2"
     "@ansible/portal-plugin-node": "npm:0.1.0-alpha.1"
     "@backstage/backend-plugin-api": "npm:1.10.0"
     "@backstage/cli": "npm:0.36.5"
@@ -3485,7 +3495,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@internal/backstage-plugin-flightctl-aap-portal-plugin-common@workspace:plugins/flightctl-aap-portal-plugin-common"
   dependencies:
-    "@ansible/portal-extension-common": "npm:0.1.0-alpha.1"
+    "@ansible/portal-extension-common": "npm:0.1.0-alpha.2"
     "@backstage/cli": "npm:0.36.5"
     "@backstage/plugin-permission-common": "npm:0.9.10"
     ajv: "npm:^8.17.1"
