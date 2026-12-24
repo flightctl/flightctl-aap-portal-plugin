@@ -1485,38 +1485,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/cli-node@npm:0.3.3":
-  version: 0.3.3
-  resolution: "@backstage/cli-node@npm:0.3.3"
-  dependencies:
-    "@backstage/cli-common": "npm:^0.2.2"
-    "@backstage/errors": "npm:^1.3.1"
-    "@backstage/types": "npm:^1.2.2"
-    "@manypkg/get-packages": "npm:^1.1.3"
-    "@yarnpkg/lockfile": "npm:^1.1.0"
-    "@yarnpkg/parsers": "npm:^3.0.0"
-    chalk: "npm:^4.0.0"
-    cleye: "npm:^2.6.0"
-    fs-extra: "npm:^11.2.0"
-    keytar: "npm:^7.9.0"
-    pirates: "npm:^4.0.6"
-    proper-lockfile: "npm:^4.1.2"
-    semver: "npm:^7.5.3"
-    yaml: "npm:^2.0.0"
-    zod: "npm:^3.25.76 || ^4.0.0"
-  peerDependencies:
-    "@swc/core": ^1.15.6
-  dependenciesMeta:
-    keytar:
-      optional: true
-  peerDependenciesMeta:
-    "@swc/core":
-      optional: true
-  checksum: 10c0/02b4369c09137073313cbeb320ae26eaed0cebbd3b4345ba4367c8d20719b44f066d0146c420612e9742c0966ed83255781f05c5da51125897dae2db37587cd2
-  languageName: node
-  linkType: hard
-
-"@backstage/cli-node@npm:^0.3.3, @backstage/cli-node@npm:^0.3.4, @backstage/cli-node@npm:^0.3.6":
+"@backstage/cli-node@npm:0.3.6, @backstage/cli-node@npm:^0.3.3, @backstage/cli-node@npm:^0.3.4, @backstage/cli-node@npm:^0.3.6":
   version: 0.3.6
   resolution: "@backstage/cli-node@npm:0.3.6"
   dependencies:
@@ -5607,9 +5576,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@red-hat-developer-hub/cli@npm:2.1.2":
-  version: 2.1.2
-  resolution: "@red-hat-developer-hub/cli@npm:2.1.2"
+"@red-hat-developer-hub/cli@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@red-hat-developer-hub/cli@npm:2.1.3"
   dependencies:
     "@backstage/cli": "npm:0.36.3"
     "@backstage/cli-common": "npm:0.2.2"
@@ -5619,7 +5588,7 @@ __metadata:
     "@backstage/cli-module-build": "npm:0.1.4"
     "@backstage/cli-module-config": "npm:0.1.3"
     "@backstage/cli-module-new": "npm:0.1.6"
-    "@backstage/cli-node": "npm:0.3.3"
+    "@backstage/cli-node": "npm:0.3.6"
     "@backstage/config": "npm:~1.3.8"
     "@backstage/config-loader": "npm:~1.10.12"
     "@backstage/errors": "npm:~1.3.1"
@@ -5655,7 +5624,7 @@ __metadata:
       optional: true
   bin:
     rhdh-cli: bin/rhdh-cli
-  checksum: 10c0/9ea3929a4db5e665849b88d2d33a10d5be4ceb3c84ef312cd121adfc8ec054c8acf92cdef6bfbb5df549bef014787032d06e6df4bf724ee4a03e01b5ac2afa2a
+  checksum: 10c0/7fc234fa2ceca1303d00b8118fd59ca8c427219b5a0ac000222132d00fe9758f69f9ba5496359e89937087b7f0637117f303ac2b5f5bf99de0b29495c98a1b0a
   languageName: node
   linkType: hard
 
@@ -19617,7 +19586,7 @@ __metadata:
     "@backstage/cli": "npm:0.36.5"
     "@backstage/cli-defaults": "npm:0.1.5"
     "@jest/environment-jsdom-abstract": "npm:^30.5.0"
-    "@red-hat-developer-hub/cli": "npm:2.1.2"
+    "@red-hat-developer-hub/cli": "npm:2.1.3"
     "@types/jest": "npm:^30.0.0"
     jest: "npm:^30.5.0"
     jsdom: "npm:^27.1.0"
