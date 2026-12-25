@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi9/nodejs-22@sha256:f2159b2f3ffb466334fdba22767046cb407fb92efd8f7b6beb31d2076302ad70 AS builder
+FROM registry.access.redhat.com/ubi9/nodejs-22@sha256:94d781604e6cfb261746b88d495f03b2641ce9b55af95a2f90814f0575ccc3fe AS builder
 
 WORKDIR /opt/app-root/src
 COPY --chown=1001:0 package.json yarn.lock .yarnrc.yml backstage.json tsconfig.json app-config.yaml ./
