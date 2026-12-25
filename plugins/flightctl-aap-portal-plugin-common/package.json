@@ -25,7 +25,7 @@
     "postpack": "backstage-cli package postpack"
   },
   "dependencies": {
-    "@ansible/portal-extension-common": "0.1.0-alpha.1",
+    "@ansible/portal-extension-common": "0.1.0-alpha.2",
     "@backstage/plugin-permission-common": "0.9.10"
   },
   "devDependencies": {
