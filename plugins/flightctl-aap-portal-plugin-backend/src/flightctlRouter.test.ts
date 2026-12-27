@@ -76,11 +76,9 @@ describe('Flightctl organization cache', () => {
   it('does not remove a newer entry when an older failed lookup resolves', async () => {
     const cache = new Map<string, Promise<OrganizationCandidate[]>>();
     let failResolve: () => void;
-    const failingPromise = new Promise<OrganizationCandidate[]>(
-      (_, reject) => {
-        failResolve = () => reject(new Error('stale'));
-      },
-    );
+    const failingPromise = new Promise<OrganizationCandidate[]>((_, reject) => {
+      failResolve = () => reject(new Error('stale'));
+    });
     const failing = jest.fn().mockReturnValue(failingPromise);
 
     // Store the failing lookup
@@ -92,7 +90,12 @@ describe('Flightctl organization cache', () => {
       .mockResolvedValue([
         { id: 'uuid-fresh', name: 'fresh', portalOrganization: 'fresh' },
       ]);
-    const freshResult = cachedOrganizations(cache, 'user-x', freshResolve, true);
+    const freshResult = cachedOrganizations(
+      cache,
+      'user-x',
+      freshResolve,
+      true,
+    );
     await freshResult;
 
     // Now let the old failure resolve

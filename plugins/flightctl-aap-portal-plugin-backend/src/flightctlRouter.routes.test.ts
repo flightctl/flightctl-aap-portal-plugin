@@ -416,9 +416,7 @@ describe('Flightctl proxy routes', () => {
 
   it('returns catalog items for valid fleet names', async () => {
     const catalogResponse = {
-      items: [
-        { metadata: { name: 'item-1' }, spec: { fleetName: 'fleet-a' } },
-      ],
+      items: [{ metadata: { name: 'item-1' }, spec: { fleetName: 'fleet-a' } }],
     };
     const calls = mockFlightctl([
       { status: 200, body: { items: [ACME] } },

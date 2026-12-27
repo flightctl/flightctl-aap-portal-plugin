@@ -99,9 +99,7 @@ const operationContext = {
 } as unknown as OperationContext;
 
 const permissions = {
-  authorize: jest
-    .fn()
-    .mockResolvedValue([{ result: 'ALLOW' as const }]),
+  authorize: jest.fn().mockResolvedValue([{ result: 'ALLOW' as const }]),
 };
 
 beforeEach(() => {
@@ -158,9 +156,7 @@ describe('fleet update operation handler', () => {
   });
 
   it('throws when the Flightctl organization is unavailable', async () => {
-    mockFlightctl([
-      { status: 200, body: { items: [ACME] } },
-    ]);
+    mockFlightctl([{ status: 200, body: { items: [ACME] } }]);
     const operations = createOperations();
 
     await expect(
@@ -177,9 +173,7 @@ describe('fleet update operation handler', () => {
   });
 
   it('throws when the organization lookup fails', async () => {
-    mockFlightctl([
-      { status: 500, body: { error: 'internal error' } },
-    ]);
+    mockFlightctl([{ status: 500, body: { error: 'internal error' } }]);
     const operations = createOperations();
 
     await expect(
