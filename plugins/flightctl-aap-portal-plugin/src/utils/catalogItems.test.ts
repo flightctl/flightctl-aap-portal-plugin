@@ -41,7 +41,7 @@ function catalogItem(
       artifacts: [containerArtifact],
       versions,
     },
-  } as CatalogItem;
+  } as unknown as CatalogItem;
 }
 
 describe('getCatalogItemUpdates', () => {

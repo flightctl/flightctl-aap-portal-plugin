@@ -214,7 +214,7 @@ describe('useFleetUpdate', () => {
     );
 
     // Start the submit but don't await it yet
-    let confirmPromise: Promise<void>;
+    let confirmPromise: Promise<void> | void;
     act(() => {
       confirmPromise = result.current.confirmFleetUpdate();
     });
