@@ -15,7 +15,10 @@ jest.mock('@backstage/frontend-plugin-api', () => ({
   ...jest.requireActual('@backstage/frontend-plugin-api'),
   useApi: (ref: { id: string }) => {
     if (ref.id === 'core.identity') {
-      return { getCredentials: jest.fn(), getBackstageIdentity: mockGetBackstageIdentity };
+      return {
+        getCredentials: jest.fn(),
+        getBackstageIdentity: mockGetBackstageIdentity,
+      };
     }
     return {};
   },
@@ -62,7 +65,14 @@ const fleet: Fleet = {
   spec: {
     template: {
       spec: {
-        os: { catalogItemRef: { item: 'rhel', catalog: 'c', channel: 'stable', version: '1.0.0' } },
+        os: {
+          catalogItemRef: {
+            item: 'rhel',
+            catalog: 'c',
+            channel: 'stable',
+            version: '1.0.0',
+          },
+        },
       },
     },
   },
@@ -83,7 +93,9 @@ const refetchFleets = jest.fn();
 
 beforeEach(() => {
   jest.clearAllMocks();
-  mockGetBackstageIdentity.mockResolvedValue({ userEntityRef: 'user:default/alice' });
+  mockGetBackstageIdentity.mockResolvedValue({
+    userEntityRef: 'user:default/alice',
+  });
   mockGetAccessToken.mockResolvedValue('aap-token');
   mockExecute.mockResolvedValue({ status: 202 });
 });
@@ -99,7 +111,9 @@ describe('useFleetUpdate', () => {
 
   it('opens an update request and clears previous error state', () => {
     const { result } = renderHook(() => useFleetUpdate(refetchFleets));
-    act(() => result.current.openFleetUpdate(fleet, catalogItem, targetVersion));
+    act(() =>
+      result.current.openFleetUpdate(fleet, catalogItem, targetVersion),
+    );
 
     expect(result.current.updateRequest).toBeDefined();
     expect(result.current.updateRequest!.fleet.metadata.name).toBe('fleet-1');
@@ -110,7 +124,9 @@ describe('useFleetUpdate', () => {
 
   it('confirms successfully, calls refetch, and shows success', async () => {
     const { result } = renderHook(() => useFleetUpdate(refetchFleets));
-    act(() => result.current.openFleetUpdate(fleet, catalogItem, targetVersion));
+    act(() =>
+      result.current.openFleetUpdate(fleet, catalogItem, targetVersion),
+    );
 
     await act(async () => {
       await result.current.confirmFleetUpdate();
@@ -136,7 +152,9 @@ describe('useFleetUpdate', () => {
   it('shows an error on failure without calling refetch', async () => {
     mockExecute.mockRejectedValueOnce(new Error('upstream error'));
     const { result } = renderHook(() => useFleetUpdate(refetchFleets));
-    act(() => result.current.openFleetUpdate(fleet, catalogItem, targetVersion));
+    act(() =>
+      result.current.openFleetUpdate(fleet, catalogItem, targetVersion),
+    );
 
     await act(async () => {
       await result.current.confirmFleetUpdate();
@@ -152,7 +170,9 @@ describe('useFleetUpdate', () => {
       .mockRejectedValueOnce(new Error('first fail'))
       .mockResolvedValueOnce({ status: 202 });
     const { result } = renderHook(() => useFleetUpdate(refetchFleets));
-    act(() => result.current.openFleetUpdate(fleet, catalogItem, targetVersion));
+    act(() =>
+      result.current.openFleetUpdate(fleet, catalogItem, targetVersion),
+    );
 
     await act(async () => {
       await result.current.confirmFleetUpdate();
@@ -169,7 +189,9 @@ describe('useFleetUpdate', () => {
 
   it('cancels without writing', () => {
     const { result } = renderHook(() => useFleetUpdate(refetchFleets));
-    act(() => result.current.openFleetUpdate(fleet, catalogItem, targetVersion));
+    act(() =>
+      result.current.openFleetUpdate(fleet, catalogItem, targetVersion),
+    );
     expect(result.current.updateRequest).toBeDefined();
 
     act(() => result.current.closeFleetUpdate());
@@ -187,7 +209,9 @@ describe('useFleetUpdate', () => {
       }),
     );
     const { result } = renderHook(() => useFleetUpdate(refetchFleets));
-    act(() => result.current.openFleetUpdate(fleet, catalogItem, targetVersion));
+    act(() =>
+      result.current.openFleetUpdate(fleet, catalogItem, targetVersion),
+    );
 
     // Start the submit but don't await it yet
     let confirmPromise: Promise<void>;
@@ -212,7 +236,9 @@ describe('useFleetUpdate', () => {
   it('errors when no AAP access token is available', async () => {
     mockGetAccessToken.mockResolvedValueOnce(null);
     const { result } = renderHook(() => useFleetUpdate(refetchFleets));
-    act(() => result.current.openFleetUpdate(fleet, catalogItem, targetVersion));
+    act(() =>
+      result.current.openFleetUpdate(fleet, catalogItem, targetVersion),
+    );
 
     await act(async () => {
       await result.current.confirmFleetUpdate();

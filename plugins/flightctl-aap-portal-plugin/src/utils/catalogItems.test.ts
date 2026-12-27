@@ -23,8 +23,7 @@ function version(
     version: v,
     channels,
     references: {
-      [CatalogItemArtifactType.CatalogItemArtifactTypeContainer]:
-        `quay.io/os:${v}`,
+      [CatalogItemArtifactType.CatalogItemArtifactTypeContainer]: `quay.io/os:${v}`,
     },
     ...overrides,
   } as CatalogItemVersion;
@@ -47,7 +46,9 @@ function catalogItem(
 
 describe('getCatalogItemUpdates', () => {
   it('returns an empty array when channel or version is missing', () => {
-    const item = catalogItem([version('2.0.0', ['stable'], { replaces: '1.0.0' })]);
+    const item = catalogItem([
+      version('2.0.0', ['stable'], { replaces: '1.0.0' }),
+    ]);
     expect(getCatalogItemUpdates(item, undefined, '1.0.0')).toEqual([]);
     expect(getCatalogItemUpdates(item, 'stable', undefined)).toEqual([]);
   });
@@ -67,7 +68,9 @@ describe('getCatalogItemUpdates', () => {
   });
 
   it('finds versions matching a skipRange including prereleases', () => {
-    const v2 = version('2.0.0', ['stable'], { skipRange: '>=1.0.0-alpha.1 <2.0.0' });
+    const v2 = version('2.0.0', ['stable'], {
+      skipRange: '>=1.0.0-alpha.1 <2.0.0',
+    });
     const item = catalogItem([v2]);
     const result = getCatalogItemUpdates(item, 'stable', '1.0.0-alpha.5');
     expect(result).toEqual([v2]);
@@ -98,7 +101,9 @@ describe('getNextCatalogItemUpdate', () => {
   });
 
   it('returns undefined when no version is eligible', () => {
-    const item = catalogItem([version('2.0.0', ['stable'], { replaces: '0.5.0' })]);
+    const item = catalogItem([
+      version('2.0.0', ['stable'], { replaces: '0.5.0' }),
+    ]);
     expect(getNextCatalogItemUpdate(item, 'stable', '1.0.0')).toBeUndefined();
   });
 });
@@ -107,14 +112,24 @@ describe('getOsCatalogItem', () => {
   it('matches by catalog item name and catalog', () => {
     const v2 = version('2.0.0', ['stable'], { replaces: '1.0.0' });
     const item = catalogItem([v2], 'rhel-os', 'my-catalog');
-    const ref = { item: 'rhel-os', catalog: 'my-catalog', channel: 'stable', version: '1.0.0' };
+    const ref = {
+      item: 'rhel-os',
+      catalog: 'my-catalog',
+      channel: 'stable',
+      version: '1.0.0',
+    };
     const result = getOsCatalogItem(ref as any, [item]);
     expect(result.catalogItem).toBe(item);
     expect(result.versionToUpdate).toBe(v2);
   });
 
   it('returns undefined catalogItem when no match exists', () => {
-    const ref = { item: 'missing', catalog: 'gone', channel: 'stable', version: '1.0.0' };
+    const ref = {
+      item: 'missing',
+      catalog: 'gone',
+      channel: 'stable',
+      version: '1.0.0',
+    };
     const result = getOsCatalogItem(ref as any, []);
     expect(result.catalogItem).toBeUndefined();
     expect(result.versionToUpdate).toBeUndefined();
