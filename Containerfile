@@ -18,7 +18,7 @@ RUN set -eu; \
     node scripts/check-oci-export.cjs /tmp/flightctl-oci "${PLUGIN_VERSION:-}"
 
 FROM scratch
-ARG IMAGE_NAME=flightctl/flightctl-aap-portal-plugin
+ARG IMAGE_NAME=rhem/flightctl-aap-portal-plugin
 ARG IMAGE_COMPONENT=flightctl-aap-portal-plugin
 ARG IMAGE_DESCRIPTION="Edge management capabilities for the Ansible Automation Portal."
 ARG CPE=""

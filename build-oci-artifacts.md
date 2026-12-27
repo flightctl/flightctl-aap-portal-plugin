@@ -57,9 +57,11 @@ The backend export creates local `file:` dependencies for its embedded
 packages. The CLI's second Yarn install uses a writable copy of the prefetched
 cache for those archives.
 
-The image's `name` label defaults to `flightctl/flightctl-aap-portal-plugin`.
-Set the `IMAGE_NAME` build argument to the destination's `namespace/repository`
-when building for a different delivery repository.
+The image's `name` label defaults to `rhem/flightctl-aap-portal-plugin` (the
+Red Hat Edge Manager downstream delivery repository, enforced by the managed
+pipeline's `check-labels` task). Set the `IMAGE_NAME` build argument to the
+destination's `namespace/repository` when building for a different delivery
+repository.
 
 To reproduce the demo image metadata locally, pass its `IMAGE_COMPONENT`,
 `CPE`, `IMAGE_RELEASE`, and `PLUGIN_VERSION` build arguments. The demo uses the
