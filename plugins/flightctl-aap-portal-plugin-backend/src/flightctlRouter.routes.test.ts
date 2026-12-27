@@ -325,4 +325,173 @@ describe('Flightctl proxy routes', () => {
     expect(badPatch.status).toBe(400);
     expect(https.request).not.toHaveBeenCalled();
   });
+
+  it('uses the default limit and forwards fieldSelector and continue', async () => {
+    const calls = mockFlightctl([
+      { status: 200, body: { items: [ACME] } },
+      { status: 200, body: { items: [], metadata: {} } },
+    ]);
+    const { app } = createApp({ context: context('pat', ['acme']) });
+
+    const response = await request(app)
+      .get('/fleets')
+      .query({ fieldSelector: 'metadata.name=fleet-1', continue: 'tok' })
+      .set(aapToken)
+      .set('X-FlightCtl-Organization-ID', 'acme-uuid');
+
+    expect(response.status).toBe(200);
+    const fleetUrl = calls[1].url;
+    expect(fleetUrl.searchParams.get('limit')).toBe('100');
+    expect(fleetUrl.searchParams.get('fieldSelector')).toBe(
+      'metadata.name=fleet-1',
+    );
+    expect(fleetUrl.searchParams.get('continue')).toBe('tok');
+  });
+
+  it('rejects an invalid fleet page limit', async () => {
+    const { app } = createApp({ context: context('qi', ['acme']) });
+
+    const response = await request(app)
+      .get('/fleets')
+      .query({ limit: '-5' })
+      .set(aapToken);
+
+    expect(response.status).toBe(400);
+    expect(response.body.error).toMatch(/limit/i);
+    expect(https.request).not.toHaveBeenCalled();
+  });
+
+  it('caps the fleet limit at the server maximum', async () => {
+    const calls = mockFlightctl([
+      { status: 200, body: { items: [ACME] } },
+      { status: 200, body: { items: [] } },
+    ]);
+    const { app } = createApp({ context: context('cap', ['acme']) });
+
+    await request(app)
+      .get('/fleets')
+      .query({ limit: '999' })
+      .set(aapToken)
+      .set('X-FlightCtl-Organization-ID', 'acme-uuid');
+
+    expect(calls[1].url.searchParams.get('limit')).toBe('100');
+  });
+
+  it('requires a fieldSelector for event queries', async () => {
+    const { app } = createApp({ context: context('sam', ['acme']) });
+
+    const response = await request(app).get('/events').set(aapToken);
+
+    expect(response.status).toBe(400);
+    expect(response.body.error).toMatch(/fieldSelector/i);
+    expect(https.request).not.toHaveBeenCalled();
+  });
+
+  it('rejects an oversized event fieldSelector', async () => {
+    const { app } = createApp({ context: context('max', ['acme']) });
+
+    const response = await request(app)
+      .get('/events')
+      .query({ fieldSelector: 'x'.repeat(2049) })
+      .set(aapToken);
+
+    expect(response.status).toBe(400);
+    expect(response.body.error).toMatch(/shorter/i);
+    expect(https.request).not.toHaveBeenCalled();
+  });
+
+  it('rejects invalid fleet names for catalog item queries', async () => {
+    const { app } = createApp({ context: context('cat', ['acme']) });
+
+    const noFleet = await request(app).get('/catalogitems').set(aapToken);
+    const badFleet = await request(app)
+      .get('/catalogitems')
+      .query({ fleet: 'NOT VALID' })
+      .set(aapToken);
+
+    expect(noFleet.status).toBe(400);
+    expect(badFleet.status).toBe(400);
+    expect(https.request).not.toHaveBeenCalled();
+  });
+
+  it('returns catalog items for valid fleet names', async () => {
+    const catalogResponse = {
+      items: [
+        { metadata: { name: 'item-1' }, spec: { fleetName: 'fleet-a' } },
+      ],
+    };
+    const calls = mockFlightctl([
+      { status: 200, body: { items: [ACME] } },
+      { status: 200, body: catalogResponse },
+    ]);
+    const { app } = createApp({ context: context('lu', ['acme']) });
+
+    const response = await request(app)
+      .get('/catalogitems')
+      .query({ fleet: 'fleet-a' })
+      .set(aapToken)
+      .set('X-FlightCtl-Organization-ID', 'acme-uuid');
+
+    expect(response.status).toBe(200);
+    expect(response.body.items).toHaveLength(1);
+    expect(calls[1].url.pathname).toBe('/api/v1/catalogitems');
+    expect(calls[1].url.searchParams.get('fieldSelector')).toBe(
+      'fleet in (fleet-a)',
+    );
+  });
+
+  it('returns 502 when catalog response has no items array', async () => {
+    mockFlightctl([
+      { status: 200, body: { items: [ACME] } },
+      { status: 200, body: { unexpected: true } },
+    ]);
+    const { app } = createApp({ context: context('mal', ['acme']) });
+
+    const response = await request(app)
+      .get('/catalogitems')
+      .query({ fleet: 'fleet-a' })
+      .set(aapToken)
+      .set('X-FlightCtl-Organization-ID', 'acme-uuid');
+
+    expect(response.status).toBe(502);
+    expect(response.body.error).toMatch(/invalid catalog/i);
+  });
+
+  it('proxies the device summary with the selected organization', async () => {
+    const summary = { total: 10, online: 8 };
+    const calls = mockFlightctl([
+      { status: 200, body: { items: [ACME] } },
+      { status: 200, body: summary },
+    ]);
+    const { app } = createApp({ context: context('dev', ['acme']) });
+
+    const response = await request(app)
+      .get('/devices')
+      .set(aapToken)
+      .set('X-FlightCtl-Organization-ID', 'acme-uuid');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(summary);
+    expect(calls[1].url.searchParams.get('org_id')).toBe('acme-uuid');
+    expect(calls[1].url.searchParams.get('summaryOnly')).toBe('true');
+  });
+
+  it('proxies permission checks with the selected organization', async () => {
+    const perms = { items: [{ resource: 'fleet', verbs: ['get'] }] };
+    const calls = mockFlightctl([
+      { status: 200, body: { items: [ACME] } },
+      { status: 200, body: perms },
+    ]);
+    const { app } = createApp({ context: context('perm', ['acme']) });
+
+    const response = await request(app)
+      .get('/permissions')
+      .set(aapToken)
+      .set('X-FlightCtl-Organization-ID', 'acme-uuid');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(perms);
+    expect(calls[1].url.pathname).toBe('/api/v1/auth/permissions');
+    expect(calls[1].url.searchParams.get('org_id')).toBe('acme-uuid');
+  });
 });
