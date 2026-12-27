@@ -12,9 +12,13 @@ beforeEach(() => {
   mocked.mockReset();
 });
 
-function fakeRequest(
-  handler: (req: EventEmitter & { end: jest.Mock }) => void,
-) {
+type FakeRequest = EventEmitter & {
+  end: jest.Mock;
+  _cb: (res: EventEmitter) => void;
+  _onTimeout?: () => void;
+};
+
+function fakeRequest(handler: (req: FakeRequest) => void) {
   mocked.mockImplementation((_url: URL, _options: any, cb: any) => {
     const req = new EventEmitter() as any;
     req.setTimeout = (_ms: number, onTimeout: () => void) => {
