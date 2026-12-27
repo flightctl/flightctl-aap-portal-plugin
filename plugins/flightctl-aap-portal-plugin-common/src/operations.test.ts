@@ -105,18 +105,14 @@ describe('fleetUpdateOperation input schema', () => {
 
     it('rejects a replace operation without a value', () => {
       expect(
-        validate(
-          full([{ op: 'replace', path: '/spec/template/spec/os' }]),
-        ),
+        validate(full([{ op: 'replace', path: '/spec/template/spec/os' }])),
       ).toBe(false);
     });
 
     it('accepts a remove operation without a value', () => {
       expect(
         validate(
-          full([
-            { op: 'remove', path: '/spec/template/spec/applications/0' },
-          ]),
+          full([{ op: 'remove', path: '/spec/template/spec/applications/0' }]),
         ),
       ).toBe(true);
     });
@@ -128,9 +124,7 @@ describe('fleetUpdateOperation input schema', () => {
     });
 
     it('rejects an operation missing the path field', () => {
-      expect(
-        validate(full([{ op: 'replace', value: {} }])),
-      ).toBe(false);
+      expect(validate(full([{ op: 'replace', value: {} }]))).toBe(false);
     });
   });
 });
