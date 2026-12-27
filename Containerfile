@@ -7,18 +7,14 @@ COPY --chown=1001:0 plugins/ plugins/
 COPY --chown=1001:0 scripts/check-oci-export.cjs scripts/
 
 ARG PLUGIN_VERSION=""
-RUN --network=none set -eu; \
-    . /prefetch/prefetch.env; \
-    export YARN_ENABLE_NETWORK=0 npm_config_offline=true; \
+RUN set -eu; \
     mkdir -p /tmp/flightctl-bin; \
     printf '%s\n' '#!/bin/sh' 'exec node /opt/app-root/src/.yarn/releases/yarn-4.13.0.cjs "$@"' > /tmp/flightctl-bin/yarn; \
     chmod +x /tmp/flightctl-bin/yarn; \
     export PATH="/tmp/flightctl-bin:$PATH"; \
     yarn install --immutable; \
     yarn tsc; \
-    mkdir -p /tmp/flightctl-yarn; \
-    cp -R "$YARN_GLOBAL_FOLDER"/. /tmp/flightctl-yarn/; \
-    YARN_GLOBAL_FOLDER=/tmp/flightctl-yarn yarn rhdh-cli plugin package --export-to /tmp/flightctl-oci; \
+    yarn rhdh-cli plugin package --export-to /tmp/flightctl-oci; \
     node scripts/check-oci-export.cjs /tmp/flightctl-oci "${PLUGIN_VERSION:-}"
 
 FROM scratch
