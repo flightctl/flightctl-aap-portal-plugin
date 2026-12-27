@@ -40,7 +40,7 @@
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "@backstage/core-plugin-api": "1.13.0",
-    "@backstage/frontend-plugin-api": "0.18.2"
+    "@backstage/frontend-plugin-api": "1.1.0"
   },
   "prettier": "@backstage/cli/config/prettier",
   "lint-staged": {
