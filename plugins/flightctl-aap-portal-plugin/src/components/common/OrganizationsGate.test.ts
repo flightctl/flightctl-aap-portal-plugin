@@ -74,3 +74,40 @@ describe('storedOrganizationIsUnavailable', () => {
     );
   });
 });
+
+describe('organization switching edge cases', () => {
+  afterEach(() => window.localStorage.clear());
+
+  it('clears a stale stored selection', () => {
+    storeOrganizationId('uuid-gone');
+    expect(readStoredOrganizationId()).toBe('uuid-gone');
+    // The gate would detect this and clear it
+    if (storedOrganizationIsUnavailable('uuid-gone', [engineering])) {
+      storeOrganizationId(undefined);
+    }
+    expect(readStoredOrganizationId()).toBeUndefined();
+  });
+
+  it('auto-selects the only organization after clearing stale', () => {
+    storeOrganizationId('uuid-gone');
+    if (storedOrganizationIsUnavailable('uuid-gone', [engineering])) {
+      storeOrganizationId(undefined);
+    }
+    const chosen = chooseOrganizationId(readStoredOrganizationId(), [
+      engineering,
+    ]);
+    expect(chosen).toBe('uuid-1');
+  });
+
+  it('requires choice when no stored selection and multiple orgs', () => {
+    expect(
+      chooseOrganizationId(undefined, [engineering, finance]),
+    ).toBeUndefined();
+  });
+
+  it('keeps first org selected when switching back', () => {
+    storeOrganizationId('uuid-1');
+    const chosen = chooseOrganizationId('uuid-1', [engineering, finance]);
+    expect(chosen).toBe('uuid-1');
+  });
+});
