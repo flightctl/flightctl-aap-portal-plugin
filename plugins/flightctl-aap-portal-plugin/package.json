@@ -1,6 +1,6 @@
 {
   "name": "@internal/backstage-plugin-flightctl-aap-portal-plugin",
-  "version": "0.1.0-alpha.0",
+  "version": "0.1.0-rc3",
   "private": false,
   "description": "Edge management capabilities for the Ansible Automation Portal.",
   "license": "Apache-2.0",
