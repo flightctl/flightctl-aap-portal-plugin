@@ -47,4 +47,64 @@ describe('Flightctl organization cache', () => {
     expect(second).toHaveBeenCalledTimes(1);
     expect(reused[0].id).toBe('uuid-2');
   });
+
+  it('evicts the oldest entry when capacity is reached', async () => {
+    const cache = new Map<string, Promise<OrganizationCandidate[]>>();
+    // Fill the cache to its limit (1000 entries)
+    for (let i = 0; i < 1000; i++) {
+      const resolve = jest
+        .fn()
+        .mockResolvedValue([
+          { id: `uuid-${i}`, name: `org-${i}`, portalOrganization: `org-${i}` },
+        ]);
+      await cachedOrganizations(cache, `user-${i}`, resolve);
+    }
+    expect(cache.size).toBe(1000);
+
+    // Add one more — the first entry should be evicted
+    const newResolve = jest
+      .fn()
+      .mockResolvedValue([
+        { id: 'uuid-new', name: 'new', portalOrganization: 'new' },
+      ]);
+    await cachedOrganizations(cache, 'user-new', newResolve);
+    expect(cache.size).toBe(1000);
+    expect(cache.has('user-0')).toBe(false);
+    expect(cache.has('user-new')).toBe(true);
+  });
+
+  it('does not remove a newer entry when an older failed lookup resolves', async () => {
+    const cache = new Map<string, Promise<OrganizationCandidate[]>>();
+    let failResolve: () => void;
+    const failingPromise = new Promise<OrganizationCandidate[]>((_, reject) => {
+      failResolve = () => reject(new Error('stale'));
+    });
+    const failing = jest.fn().mockReturnValue(failingPromise);
+
+    // Store the failing lookup
+    const failedResult = cachedOrganizations(cache, 'user-x', failing);
+
+    // Before the failure resolves, refresh with a successful lookup
+    const freshResolve = jest
+      .fn()
+      .mockResolvedValue([
+        { id: 'uuid-fresh', name: 'fresh', portalOrganization: 'fresh' },
+      ]);
+    const freshResult = cachedOrganizations(
+      cache,
+      'user-x',
+      freshResolve,
+      true,
+    );
+    await freshResult;
+
+    // Now let the old failure resolve
+    failResolve!();
+    await expect(failedResult).rejects.toThrow('stale');
+
+    // The cache should still hold the fresh result, not be cleared
+    expect(cache.has('user-x')).toBe(true);
+    const cached = await cache.get('user-x')!;
+    expect(cached[0].id).toBe('uuid-fresh');
+  });
 });

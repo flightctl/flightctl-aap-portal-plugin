@@ -12,6 +12,14 @@ const input = (patch: unknown): FleetUpdateInput => ({
   aapAccessToken: 'aap-token',
 });
 
+/** A valid base object for field-level mutation tests. */
+const validBase: FleetUpdateInput = input([
+  { op: 'replace', path: '/spec/template/spec/os', value: {} },
+]);
+
+/** Shorthand that only overrides the patch array. */
+const full = (patch: unknown[]): FleetUpdateInput => input(patch);
+
 describe('fleetUpdateOperation input schema', () => {
   it.each([
     { op: 'replace', path: '/spec/template/spec/os', value: {} },
@@ -62,5 +70,61 @@ describe('fleetUpdateOperation input schema', () => {
     expect(validate(withoutOrg)).toBe(false);
     expect(validate(withoutToken)).toBe(false);
     expect(validate({ ...input([]), extra: true })).toBe(false);
+  });
+
+  describe('required string fields', () => {
+    it.each(['fleetName', 'flightctlOrgId', 'aapAccessToken'])(
+      'rejects empty %s',
+      field => {
+        expect(validate({ ...validBase, [field]: '' })).toBe(false);
+      },
+    );
+
+    it.each(['fleetName', 'flightctlOrgId', 'aapAccessToken'])(
+      'rejects non-string %s',
+      field => {
+        expect(validate({ ...validBase, [field]: 42 })).toBe(false);
+      },
+    );
+
+    it('rejects missing fleetName', () => {
+      const { fleetName: _, ...rest } = validBase;
+      expect(validate(rest)).toBe(false);
+    });
+  });
+
+  describe('patch field shape', () => {
+    it('rejects a missing patch property', () => {
+      const { patch: _, ...rest } = validBase;
+      expect(validate(rest)).toBe(false);
+    });
+
+    it('rejects a non-array patch', () => {
+      expect(validate({ ...validBase, patch: 'not-an-array' })).toBe(false);
+    });
+
+    it('rejects a replace operation without a value', () => {
+      expect(
+        validate(full([{ op: 'replace', path: '/spec/template/spec/os' }])),
+      ).toBe(false);
+    });
+
+    it('accepts a remove operation without a value', () => {
+      expect(
+        validate(
+          full([{ op: 'remove', path: '/spec/template/spec/applications/0' }]),
+        ),
+      ).toBe(true);
+    });
+
+    it('rejects an operation missing the op field', () => {
+      expect(
+        validate(full([{ path: '/spec/template/spec/os', value: {} }])),
+      ).toBe(false);
+    });
+
+    it('rejects an operation missing the path field', () => {
+      expect(validate(full([{ op: 'replace', value: {} }]))).toBe(false);
+    });
   });
 });
