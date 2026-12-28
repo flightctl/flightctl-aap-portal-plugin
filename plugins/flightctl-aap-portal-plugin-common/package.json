@@ -1,6 +1,6 @@
 {
   "name": "@internal/backstage-plugin-flightctl-aap-portal-plugin-common",
-  "version": "0.1.0-alpha.0",
+  "version": "0.1.0-rc3",
   "description": "Shared Flight Control API types for the Ansible Automation Portal.",
   "license": "MIT",
   "private": false,
